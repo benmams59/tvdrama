@@ -1,0 +1,20 @@
+services:
+  airflow:
+    build: ./orchestration
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file: .env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/keys/sa.json
+      DATA_DIR: /opt/airflow/data
+    volumes:
+      - ./orchestration/dags:/opt/airflow/dags
+      - ./orchestration/scripts:/opt/project/orchestration/scripts:ro
+      - ./dbt:/opt/project/dbt:ro
+      - ./keys:/opt/keys:ro
+      - airflow-data:/opt/airflow/data
+
+volumes:
+  airflow-data:

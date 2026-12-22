@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: imdb
+    schema: tvdrama_raw
+    tables:
+      - name: title_basics
+      - name: title_episode
+      - name: title_ratings

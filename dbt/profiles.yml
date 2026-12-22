@@ -1,0 +1,14 @@
+tvdrama:
+  target: dev
+  outputs:
+    dev:   # local, sans cloud (échantillon fictif)
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/local.duckdb') }}"
+    prod:
+      type: bigquery
+      method: service-account
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS', '') }}"
+      project: "{{ env_var('GCP_PROJECT_ID', '') }}"
+      dataset: tvdrama_analytics
+      location: "{{ env_var('BQ_LOCATION', 'EU') }}"
+      threads: 4

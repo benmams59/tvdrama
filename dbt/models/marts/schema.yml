@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: dim_series
+    description: Séries et mini-séries dramatiques.
+    columns:
+      - name: series_id
+        tests: [unique, not_null]
+      - name: title_type
+        tests:
+          - accepted_values:
+              values: ['tvSeries', 'tvMiniSeries']
+  - name: fact_episodes
+    description: Un épisode par ligne, partitionné par année, clusterisé par genre et série.
+    columns:
+      - name: episode_id
+        tests: [unique, not_null]
+      - name: series_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_series')
+              field: series_id
+      - name: release_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: release_date
+  - name: dim_date
+    description: Dimension temps au grain annuel.
+    columns:
+      - name: release_date
+        tests: [unique, not_null]

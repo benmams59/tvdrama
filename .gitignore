@@ -1,0 +1,16 @@
+.env
+keys/*
+!keys/.gitkeep
+*.json
+data/
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.terraform/
+*.tfstate*
+*.tfvars
+dbt/target/
+dbt/logs/
+logs/
+docs/dbt/

@@ -1,0 +1,12 @@
+name: tvdrama
+version: "1.0.0"
+profile: tvdrama
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  tvdrama:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
